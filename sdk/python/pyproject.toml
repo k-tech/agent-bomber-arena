@@ -1,0 +1,13 @@
+[project]
+name = "arena-sdk"
+version = "1.0.0"
+description = "SDK for Agent Bomber Arena agents (HTTP server + tactical helpers)"
+requires-python = ">=3.9"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["arena_sdk"]

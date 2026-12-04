@@ -1,0 +1,17 @@
+[package]
+name = "match-engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+agent-protocol = { path = "../agent-protocol" }
+game-core = { path = "../game-core" }
+builtin-agents = { path = "../builtin-agents" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }

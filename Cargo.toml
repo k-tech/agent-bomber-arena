@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/agent-protocol",
+    "crates/game-core",
+    "crates/builtin-agents",
+    "crates/match-engine",
+    "crates/scoring",
+    "apps/server",
+    "apps/sim",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "signal"] }
+async-trait = "0.1"
+futures = "0.3"
+tracing = "0.1"
+
+[profile.release]
+codegen-units = 4

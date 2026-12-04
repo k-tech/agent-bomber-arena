@@ -1,0 +1,11 @@
+[package]
+name = "builtin-agents"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+agent-protocol = { path = "../agent-protocol" }
+serde_json.workspace = true
+
+[dev-dependencies]
+game-core = { path = "../game-core" }

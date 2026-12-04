@@ -1,0 +1,29 @@
+# docker compose up -d --build   ->   http://localhost:8780
+services:
+  arena:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    ports: ["8780:8780"]
+    environment:
+      ARENA_ADMIN_TOKEN: ${ARENA_ADMIN_TOKEN:-}
+      ARENA_OPEN_REGISTRATION: ${ARENA_OPEN_REGISTRATION:-true}
+      # The example agents below live on the compose network (private addresses).
+      ARENA_ENDPOINT_ALLOWLIST: agent-strategic,agent-survival
+      ARENA_MAX_CONCURRENT_MATCHES: ${ARENA_MAX_CONCURRENT_MATCHES:-4}
+      ARENA_ROUND_MS: ${ARENA_ROUND_MS:-450}
+    volumes: ["arena-data:/app/data"]
+    restart: unless-stopped
+
+  # Optional sample remote agents. Register them in the UI with
+  #   http://agent-strategic:9001/agent/decide   and   http://agent-survival:9001/agent/decide
+  # then restart them with ARENA_AGENT_SECRET set to the returned secret to enable signature checks.
+  agent-strategic:
+    build: { context: ., dockerfile: docker/agent-python.Dockerfile }
+    environment: { AGENT: strategic_agent, ARENA_AGENT_SECRET: "${STRATEGIC_SECRET:-}" }
+    profiles: ["agents"]
+  agent-survival:
+    build: { context: ., dockerfile: docker/agent-python.Dockerfile }
+    environment: { AGENT: survival_agent, ARENA_AGENT_SECRET: "${SURVIVAL_SECRET:-}" }
+    profiles: ["agents"]
+
+volumes:
+  arena-data:

@@ -1,0 +1,16 @@
+[package]
+name = "arena-sim"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "arena-sim"
+path = "src/main.rs"
+
+[dependencies]
+agent-protocol = { path = "../../crates/agent-protocol" }
+game-core = { path = "../../crates/game-core" }
+match-engine = { path = "../../crates/match-engine" }
+serde_json.workspace = true
+tokio.workspace = true
+async-trait.workspace = true

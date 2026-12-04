@@ -1,0 +1,23 @@
+{
+  "name": "@agent-arena/sdk",
+  "version": "1.0.0",
+  "description": "Agent Bomber Arena TypeScript SDK: zero-dependency agent server + tactical helpers",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "random": "node examples/random.ts",
+    "survival": "node examples/survival.ts",
+    "strategic": "node examples/strategic.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  }
+}
